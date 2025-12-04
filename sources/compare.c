@@ -33,3 +33,4 @@ void	compare_combinations(t_list *a, t_list *b) {
 	compare_combinations(a->next, b);
 }
 
+//TODO: Add swag colors & auto details toggle
