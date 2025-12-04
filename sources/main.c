@@ -10,7 +10,7 @@ void	print_operators_rec(t_list *lst, int k) {
 	if (!lst)
 		return ;
 	op = get_operator(lst);
-	ft_printf("\e[48;2;%sm%13s %10d %12s   %-50s\e[0m\n", (k % 2) ? EVEN_COLOR : ODD_COLOR, get_associativity(op), op->precedence, op->label, op->description);
+	ft_printf("\e[48;2;%sm%13s %10d %12s   %-50s\e[0m\n", (k % 2) ? EVEN_COLOR : ODD_COLOR, get_associativity(op), op->precedence, op->symbol, op->description);
 	print_operators_rec(lst->next, k + 1);
 }
 
@@ -23,7 +23,7 @@ void	print_operator_array() {
 	ft_printf("\e[1m\e[48;2;%sm%10s %12s   %-50s\e[0m\n", HEADER_COLOR, "Precedence", "Symbol", "Description");
 	for (unsigned int k = 0; k < operator_count; ++k) {
 		t_operator *o = operators + k;
-		ft_printf("\e[48;2;%sm%10d %12s   %-50s\e[0m\n", (k % 2) ? EVEN_COLOR : ODD_COLOR, o->precedence, o->label, o->description);
+		ft_printf("\e[48;2;%sm%10d %12s   %-50s\e[0m\n", (k % 2) ? EVEN_COLOR : ODD_COLOR, o->precedence, o->symbol, o->description);
 	}
 }
 

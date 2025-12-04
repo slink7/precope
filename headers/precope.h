@@ -21,7 +21,7 @@ typedef enum e_associativity {
 typedef struct s_operator {
 	int				precedence;
 	t_associativity	associativity;
-	char			*label;
+	char			*symbol;
 	char			*description;
 }	t_operator;
 

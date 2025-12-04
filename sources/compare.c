@@ -16,7 +16,7 @@ static void	compare_operators(t_operator *first, t_operator *second, int details
 			swap((void **)&first, (void **)&second);
 	if (first->precedence > second->precedence)
 		swap((void **)&first, (void **)&second);
-	ft_printf("%50s %s > %s %-50s\n", (details & FIRST) ? first->description : "", first->label, second->label, (details & SECOND) ? second->description : "");
+	ft_printf("%50s %s > %s %-50s\n", (details & FIRST) ? first->description : "", first->symbol, second->symbol, (details & SECOND) ? second->description : "");
 }
 
 static void	compare_combinations_2(t_operator *o, t_list *b) {
@@ -33,4 +33,17 @@ void	compare_combinations(t_list *a, t_list *b) {
 	compare_combinations(a->next, b);
 }
 
+
+/*
+void	compare_combinations(t_list *a, t_list *b) {
+	int	details = NONE;
+	
+	if (ft_lstsize(a) )
+}
+*/
+
 //TODO: Add swag colors & auto details toggle
+//
+//    B& A&
+// M* 
+// D*
