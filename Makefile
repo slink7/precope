@@ -21,7 +21,11 @@ NAME = precope
 SOURCE_DIRECTORY = sources
 
 SOURCES =\
+	compare.c\
 	main.c\
+	operators.c\
+	relevance.c\
+	utils.c
 
 CFLAGS = -Wall -Werror -Wextra -g3
 
@@ -29,7 +33,7 @@ LFLAGS =
 
 HEADERS =\
 	-I./\
-	-Iinclude/\
+	-Iheaders/\
 
 LIBRARIES = \
 	libft/libft.a
