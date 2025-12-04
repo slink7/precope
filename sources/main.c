@@ -1,4 +1,6 @@
 
+#include <stdlib.h>
+
 #include "libft.h"
 
 typedef enum e_associativity {
@@ -23,7 +25,7 @@ t_operator	operators[] = {
 	(t_operator) {1,	LEFT,	"->",			"Structure and union member access through pointer"},
 	(t_operator) {1,	LEFT,	"(type){list}",	"Compound literal"},
 	(t_operator) {2,	RIGHT,	"++",			"Prefix increment"},
-	(t_operator) {2,	RIGHT,	"--",			"Suffix increment"},
+	(t_operator) {2,	RIGHT,	"--",			"Prefix increment"},
 	(t_operator) {2,	RIGHT,	"+",			"Unary plus"},
 	(t_operator) {2,	RIGHT,	"-",			"Unary minus"},
 	(t_operator) {2,	RIGHT,	"!",			"Logical NOT"},
@@ -93,35 +95,94 @@ typedef struct s_entry {
 	t_operator	*operator;
 }	t_entry;
 
+int	get_relevance(t_list *lst) {
+	return (((t_entry *)lst->content)->relevance);
+}
+
+t_operator	*get_operator(t_list *lst) {
+	return (((t_entry *)lst->content)->operator);
+}
+
 static t_list	*get_relevant_operators(char *name) {
 	t_list	*out;
 	t_entry	*entry;
 	int		relevance;
+	int		most_relevant;
 
 	out = 0;
 	for (unsigned int k = 0; k < sizeof(operators) / sizeof(t_operator); ++k) {
 		relevance = str_relevance(operators[k].label, name);
-		if (!out || relevance >= ((t_entry *)out->content)->relevance) {
+		if (!out || relevance >= most_relevant) {
+			most_relevant = relevance;
 			entry = ft_calloc(1, sizeof(t_entry));
 			entry->relevance = relevance;
 			entry->operator = operators + k;
 			ft_lstadd_front(&out, ft_lstnew(entry));
 		}
 	}
+	for (t_list *k = out; k->next; k = k->next) {
+		if (get_relevance(k->next) < most_relevant) {
+			ft_lstclear(&k->next, free);
+			break ;
+		}
+	}
 	return (out);
 }
 
 void	print_operator(t_operator *operator) {
-	ft_printf("%d %s %s\n", operator->precedence, operator->label, operator->description);
+	ft_printf("%2d %12s | %s\n", operator->precedence, operator->label, operator->description);
 }
 
-void	print_operators(t_list *lst, int relevance) {
-	if (!lst || !relevance)
-		return ;
-	if (((t_entry*)lst->content)->relevance < relevance)
+void	print_operators(t_list *lst) {
+	if (!lst)
 		return ;
 	print_operator(((t_entry*)lst->content)->operator);
-	print_operators(lst->next, relevance);
+	print_operators(lst->next);
+}
+
+int	has_same_label(t_operator *a, t_operator *b) {
+	return (!ft_strncmp(a->label, b->label, ft_strlen(a->label)));
+}
+
+#define NONE	0b0000
+#define FIRST	0b0001
+#define SECOND	0b0010
+#define BOTH	0b0011
+
+void	print_comparison(t_operator *a, t_operator *b) {
+	(void) a;
+	(void) b;
+}
+
+void	ft_swap(void **a, void **b) {
+	void	*temp;
+
+	temp = *a;
+	*a = *b;
+	*b = temp;
+}
+
+void	compare_operators(t_operator *first, t_operator *second, int details) {
+	if (first->precedence == second->precedence)
+		if (first->associativity == RIGHT)
+			ft_swap((void **)&first, (void **)&second);
+	if (first->precedence > second->precedence)
+		ft_swap((void **)&first, (void **)&second);
+	ft_printf("%50s %s > %s %-50s\n", (details & FIRST) ? first->description : "", first->label, second->label, (details & SECOND) ? second->description : "");
+}
+
+void	for_each2(t_operator *o, t_list *b) {
+	if (!b)
+		return ;
+	compare_operators(o, get_operator(b), BOTH);
+	for_each2(o, b->next);
+}
+
+void	for_each(t_list *a, t_list *b) {
+	if (!a)
+		return ;
+	for_each2(get_operator(a), b);
+	for_each(a->next, b);
 }
 
 int main(int argc, char **argv) {
@@ -130,12 +191,18 @@ int main(int argc, char **argv) {
 
 	if (argc == 1) {
 		for (unsigned int k = 0; k < sizeof(operators) / sizeof(t_operator); ++k) {
-			t_operator *a = operators + k;
-			ft_printf("%d \t%s \t%s%s\n", a->precedence, a->label, "", a->description);
+			t_operator *o = operators + k;
+			ft_printf("\e[48;2;%sm%2d %12s   %-50s\e[0m\n", (k % 2) ? "32;32;64" : "32;32;128", o->precedence, o->label, o->description);
 		}
 	} else if (argc == 2) {
 		t_list	*ops = get_relevant_operators(argv[1]);
-		print_operators(ops, ((t_entry *)ops->content)->relevance);
+		print_operators(ops);
+		ft_lstclear(&ops, free);
 	} else if (argc == 3) {
+		t_list *a = get_relevant_operators(argv[1]);
+		t_list *b = get_relevant_operators(argv[2]);
+		for_each(a, b);
+		ft_lstclear(&a, free);
+		ft_lstclear(&b, free);
 	}
 }
