@@ -54,3 +54,4 @@ t_operator	operators[] = {
 };
 
 unsigned int	operator_count = sizeof(operators) / sizeof(t_operator);
+unsigned int	longest_symbol = 0

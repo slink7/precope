@@ -42,6 +42,7 @@ t_list		*get_relevant_operators(char *name);
 // utils.c
 int			get_relevance(t_list *lst);
 t_operator	*get_operator(t_list *lst);
+char		*get_symbol(t_list *lst);
 const char	*get_associativity(t_operator *operator);
 
 #endif

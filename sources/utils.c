@@ -9,6 +9,10 @@ t_operator	*get_operator(t_list *lst) {
 	return (((t_entry *)lst->content)->operator);
 }
 
+char	*get_symbol(t_list *lst) {
+	return (get_operator(lst)->symbol);
+}
+
 const char	*get_associativity(t_operator *operator) {
 	const char	*outs[] = {
 		"Unknown",
