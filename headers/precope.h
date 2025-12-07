@@ -30,8 +30,11 @@ typedef struct s_entry {
 	t_operator	*operator;
 }	t_entry;
 
+// operators.c
 extern t_operator	operators[];
 extern unsigned int	operator_count;
+extern unsigned int	longest_symbol;
+extern unsigned int	longest_description;
 
 // compare.c
 void		compare_combinations(t_list *a, t_list *b);

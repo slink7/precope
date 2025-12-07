@@ -20,7 +20,7 @@ t_operator	operators[] = {
 	(t_operator) {2,	RIGHT,	"&",			"Address-of"},
 	(t_operator) {2,	RIGHT,	"sizeof",		"Size-of"},
 	(t_operator) {2,	RIGHT,	"_Alignof",		"Alignment requirement"},
-	(t_operator) {3,	LEFT,	"*",			"Mutiplication"},
+	(t_operator) {3,	LEFT,	"*",			"Multiplication"},
 	(t_operator) {3,	LEFT,	"/",			"Division"},
 	(t_operator) {3,	LEFT,	"%",			"Remainder"},
 	(t_operator) {4,	LEFT,	"+",			"Addition"},
@@ -54,4 +54,5 @@ t_operator	operators[] = {
 };
 
 unsigned int	operator_count = sizeof(operators) / sizeof(t_operator);
-unsigned int	longest_symbol = 0
+unsigned int	longest_symbol = 0;
+unsigned int	longest_description = 0;

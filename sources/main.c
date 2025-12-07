@@ -20,10 +20,22 @@ void	print_operators(t_list *lst) {
 }
 
 void	print_operator_array() {
-	ft_printf("\e[1m\e[48;2;%sm%10s %12s   %-50s\e[0m\n", HEADER_COLOR, "Precedence", "Symbol", "Description");
+	ft_printf("\e[1m\e[48;2;%sm%10s %12s   %-*s\e[0m\n", HEADER_COLOR, "Precedence", "Symbol", longest_description + 1, "Description");
 	for (unsigned int k = 0; k < operator_count; ++k) {
 		t_operator *o = operators + k;
-		ft_printf("\e[48;2;%sm%10d %12s   %-50s\e[0m\n", (k % 2) ? EVEN_COLOR : ODD_COLOR, o->precedence, o->symbol, o->description);
+		ft_printf("\e[48;2;%sm%10d %12s   %-*s\e[0m\n", (k % 2) ? EVEN_COLOR : ODD_COLOR, o->precedence, o->symbol, longest_description + 1 , o->description);
+	}
+}
+
+void	update_globals() {
+	unsigned int	temp;
+	for (unsigned int k = 0; k < operator_count; ++k) {
+		temp = ft_strlen(operators[k].symbol);
+		if (temp > longest_symbol)
+			longest_symbol = temp;
+		temp = ft_strlen(operators[k].description);
+		if (temp > longest_description)
+			longest_description = temp;
 	}
 }
 
@@ -31,6 +43,7 @@ int main(int argc, char **argv) {
 	(void) argc;
 	(void) argv;
 
+	update_globals();
 	if (argc == 1) {
 		print_operator_array();
 	} else if (argc == 2) {
