@@ -22,13 +22,13 @@ void	swap_bits(int *a) {
 #define CMP_HEADER_COLOR	"64;64;64"
 
 #define FIRST_ODD			"16;96;32"
-#define FIRST_DESC_ODD		"16;32;32"
+#define FIRST_DESC_ODD		"16;48;32"
 
 #define FIRST_EVEN			"16;128;32"
 #define FIRST_DESC_EVEN		"16;64;32"
 
 #define SECOND_ODD			"96;16;32"
-#define SECOND_DESC_ODD		"32;16;32"
+#define SECOND_DESC_ODD		"48;16;32"
 
 #define SECOND_EVEN			"128;16;32"
 #define SECOND_DESC_EVEN	"64;16;32"
