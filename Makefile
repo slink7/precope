@@ -40,7 +40,7 @@ LIBRARIES = \
 
 OBJECT_DIRECTORY = objects
 
-
+INSTALLATION_PATH=~/.local/bin/
 
 # === Auto Variables === #
 
@@ -71,9 +71,15 @@ $(NAME): $(OBJECTS) $(LIBRARIES)
 clean:
 	rm -rf $(OBJECT_DIRECTORY) || true
 
-fclean: clean
+fclean: clean uninstall
 	rm -rf $(NAME) || true
 
 re: fclean all
+
+install: all
+	ln -s $(shell pwd)/$(NAME) $(INSTALLATION_PATH)
+
+uninstall:
+	rm $(INSTALLATION_PATH)$(NAME)
 
 .PHONY: all clean fclean re
