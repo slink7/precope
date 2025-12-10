@@ -14,7 +14,7 @@
 
 # === Config Variables === #
 
-COMPILER = cc
+CC = cc
 
 NAME = precope
 
@@ -60,13 +60,13 @@ all: $(NAME)
 
 $(OBJECT_DIRECTORY)/%.o: $(SOURCE_DIRECTORY)/%.c
 	mkdir -p $(dir $@)
-	$(COMPILER) -o $@ -c $< $(CFLAGS) $(HEADERS)
+	$(CC) -o $@ -c $< $(CFLAGS) $(HEADERS)
 
 %.a:
 	make -C $(dir $@)
 
 $(NAME): $(OBJECTS) $(LIBRARIES)
-	$(COMPILER) -o $(NAME) $(OBJECTS) $(LFLAGS)
+	$(CC) -o $(NAME) $(OBJECTS) $(LFLAGS)
 
 clean:
 	rm -rf $(OBJECT_DIRECTORY) || true

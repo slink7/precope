@@ -45,7 +45,7 @@ t_list	*get_relevant_operators(char *name) {
 			ft_lstadd_front(&out, ft_lstnew(entry));
 		}
 	}
-	for (t_list *k = out; k->next; k = k->next) {
+	for (t_list *k = out; k && k->next; k = k->next) {
 		if (get_relevance(k->next) < most_relevant) {
 			ft_lstclear(&k->next, free);
 			break ;
